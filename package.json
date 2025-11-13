@@ -1,0 +1,55 @@
+{
+  "name": "car-rental-assessment",
+  "version": "0.1.0",
+  "private": true,
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.10",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "10.18.3",
+      "onFail": "warn"
+    }
+  },
+  "engines": {
+    "node": "24.10",
+    "pnpm": "10.18.3"
+  },
+  "type": "module",
+  "scripts": {
+    "analyze": "ANALYZE=true next build --webpack",
+    "build": "next build",
+    "dev": "next dev --experimental-https",
+    "lint": "eslint",
+    "lint-inspect-config": "eslint --inspect-config",
+    "postinstall": "next telemetry disable",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "typegen": "next typegen"
+  },
+  "dependencies": {
+    "next": "16.0.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@next/bundle-analyzer": "~16.0.2",
+    "@tailwindcss/postcss": "~4.1.16",
+    "@types/node": "~24.9.2",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "eslint": "~9.38.0",
+    "eslint-config-next": "~16.0.2",
+    "eslint-config-prettier": "~10.1.8",
+    "eslint-plugin-prettier": "~5.5.4",
+    "prettier": "~3.6.2",
+    "tailwindcss": "~4.1.16",
+    "typescript": "~5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["sharp", "unrs-resolver"]
+  }
+}

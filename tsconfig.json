@@ -1,0 +1,63 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "exactOptionalPropertyTypes": true,
+    "forceConsistentCasingInFileNames": true,
+    // Import helpers for downleveling operations from tslib module vs inline helpers into each module
+    "importHelpers": true,
+    "incremental": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    // Preserve import/export and require/module.exports syntax
+    // due to faster compilation time and presense of the bundling step
+    "module": "preserve",
+    // Same semantics as 'node16' or 'nodenext'
+    // but doesn't require file extensions on relative paths in imports which is what we have
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    // See importHelpers
+    "noEmitHelpers": false,
+    "noEmitOnError": false,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUnusedLocals": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    // This sets the equivalent default value of lib, so no need to specify lib in this config,
+    // lib must be specified in separate base configs or actual configs based on the platform type/version
+    "target": "esnext",
+    "verbatimModuleSyntax": true,
+    // See https://nextjs.org/docs/app/api-reference/config/typescript#ide-plugin
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    },
+    "allowJs": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

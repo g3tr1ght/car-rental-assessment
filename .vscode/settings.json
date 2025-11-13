@@ -1,0 +1,64 @@
+// VS Code workspace settings for linting + formatting + type-checking
+// These project specific settings will override your user settings.
+
+// For entries that are faded and showing up an error:
+// This setting cannot be applied in this workspace. It will be applied when you open the containing workspace folder directly.
+// Either do what it tells you to, open only this repository in your workspace or add these entries into your user global settings (View -> Command Palette -> Preferences: Open Settings (JSON))
+
+{
+  // This must be an array: https://github.com/microsoft/vscode-eslint/issues/939#issuecomment-609834091
+  "editor.codeActionsOnSave": [
+    "source.addMissingImports",
+    // Auto fix only for ESLint, which also kicks off Prettier auto format (configured in .eslintrc)
+    "source.fixAll.eslint"
+  ],
+  "editor.detectIndentation": true,
+  // Disable, but configure with the setting `editor.codeActionsOnSave`
+  "editor.formatOnSave": false,
+  "editor.tabSize": 2, // <- what happens on tab keypress, could be different in prettier
+  "[javascript]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  // This enables to run ESLint as a formatter.
+  // If enabled please ensure to disable other formatters if you want to make this the default.
+  // A good way to do so is to add the following setting:
+  // "[javascript]": { "editor.defaultFormatter": "dbaeumer.vscode-eslint" } for JavaScript. Same for other languages.
+  // As a separate note, you can also use the formatter on save using the setting `editor.formatOnSave`,
+  // however, it is recommended to use the `editor.codeActionsOnSave` feature since it allows for better configurability.
+  "eslint.format.enable": true,
+  "eslint.lintTask.enable": true,
+  "eslint.run": "onSave", // vs "onType"
+  "eslint.workingDirectories": [
+    {
+      "mode": "auto"
+    }
+  ],
+  // PRETTIER
+  // Prettier as a VS Code extension is not needed for this project, we use prettier plugin in ESLint.
+  "prettier.disableLanguages": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  // TYPESCRIPT
+  // use local project version (not global nor VS Code default)
+  // Recommended to set this one in user settings to keep VS Code from reverting to its version
+  // https://code.visualstudio.com/docs/typescript/typescript-compiling#_using-the-workspace-version-of-typescript
+  // See https://stackoverflow.com/a/75357623
+  "typescript.tsdk": "./node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.validate.enable": true,
+  // Disable TSLint extension for this project, as you might have one installed
+  // TSLint retired in favor of ESLint https://khalilstemmler.com/blogs/typescript/eslint-for-typescript/
+  "tslint.enable": false
+}
