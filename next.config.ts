@@ -4,8 +4,8 @@ import type { NextConfig } from 'next';
 let nextConfig: NextConfig = {
   experimental: {
     typedEnv: true,
+    viewTransition: true,
   },
-  output: 'export',
   typedRoutes: true,
   typescript: {
     ignoreBuildErrors: true,
